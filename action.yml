@@ -1,0 +1,42 @@
+name: IQ Son Code Review
+description: Reviews every pull request with an IQ Son model and posts the findings as one comment on the pull request.
+author: IQ Son
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  iqson-api-key:
+    description: Your IQ Son key (create one at https://iqson.ai/developer). Pass it from a repository secret.
+    required: true
+  github-token:
+    description: Token used to read the pull request and write the comment.
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: IQ Son model id. Left empty, the first model your key can use.
+    required: false
+    default: ""
+  language:
+    description: Language of the review, for example English, Persian, Russian.
+    required: false
+    default: English
+  instructions:
+    description: Extra guidance for the reviewer (your team's rules, what to focus on).
+    required: false
+    default: ""
+  max-diff-chars:
+    description: Longest diff sent to the model, in characters. A longer diff is cut and the review says so.
+    required: false
+    default: "60000"
+  post-comment:
+    description: "false: only write the review to the job summary and the `review` output."
+    required: false
+    default: "true"
+outputs:
+  review:
+    description: The review text.
+  comment-url:
+    description: Link to the comment, when one was posted.
+runs:
+  using: node24
+  main: index.js

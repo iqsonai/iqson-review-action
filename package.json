@@ -1,0 +1,10 @@
+{
+  "name": "iqson-review-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: reviews pull requests with an IQ Son model.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/action.test.cjs"
+  }
+}
